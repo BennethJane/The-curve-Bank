@@ -65,12 +65,15 @@ const options ={
 }
  const swaggerSpec = swaggerJsdoc(options)
 
- app.use('/api/v1/documention',swaggerUi.serve,swaggerUi.setup(swaggerSpec))
+ app.use('/api/v1/documentation', swaggerUi.serve, swaggerUi.setup(swaggerSpec))
+ app.use('/api/v1/user/documentation', swaggerUi.serve, swaggerUi.setup(swaggerSpec))
 
-//  api.use('/api/v2/documentions',swaggerUi.serve,swaggerUi.setup(swaggerSpec))
+//  api.use('/api/v2/documentations',swaggerUi.serve,swaggerUi.setup(swaggerSpec))
 
 app.use((req,res,next)=>{
-
+    res.status(404).json({
+        message: 'Route not found'
+    })
 })
 
 
